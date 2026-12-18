@@ -1,0 +1,15 @@
+sysPattern /devices/platform/fe2b0000.dwmmc/* label disk flag 0
+sysPattern /devices/platform/usbhost/fd000000.dwc3/* label disk flag 0
+sysPattern /devices/platform/fd800000.usb/* label disk flag 0
+sysPattern /devices/platform/soc/f9890000.ehci/* label disk flag 0
+sysPattern /devices/platform/hi_mci.1/mmc_host/mmc1/* label disk flag 0
+sysPattern /devices/platform/hisi_usb/f8600000.dwc3/* label disk flag 0
+sysPattern /devices/platform/fe210000.sata/* label disk flag 0
+sysPattern /devices/platform/fe2c0000.mmc/* label disk flag 0
+sysPattern /devices/platform/fc800000.usb/* label disk flag 0
+sysPattern /devices/platform/fc880000.usb/* label disk flag 0
+sysPattern /devices/platform/usbdrd3_1/fc400000.usb/xhci-hcd.8.auto/* label disk flag 0
+sysPattern /devices/platform/fe320000.mmc/mmc_host/mmc1/* label disk flag 0
+sysPattern /devices/platform/fe3c0000.usb/* label disk flag 0
+sysPattern /devices/platform/fe380000.usb/* label disk flag 0
+sysPattern /devices/platform/usb@fe900000/fe900000.usb/xhci-hcd.4.auto/* label disk flag 0
