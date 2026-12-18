@@ -221,6 +221,7 @@ ohos_shared_library("camera_host_vdi_impl_1.0") {
       "hdf_core:libhdf_utils",
       "hdf_core:libhdi",
       "hilog:libhilog",
+      "hisysevent:libhisysevent",
       "ipc:ipc_single",
     ]
     if (use_hitrace) {
@@ -276,6 +277,7 @@ ohos_static_library("camera_host_vdi_impl_1.0_static") {
       "hdf_core:libhdf_utils",
       "hdf_core:libhdi",
       "hilog:libhilog",
+      "hisysevent:libhisysevent",
       "hitrace:hitrace_meter",
       "ipc:ipc_single",
     ]

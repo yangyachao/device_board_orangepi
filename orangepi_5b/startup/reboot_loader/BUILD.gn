@@ -15,7 +15,10 @@ import("//build/ohos.gni")
 
 ohos_shared_library("rebootloader") {
   sources = [ "reboot_loader.c" ]
-  external_deps = [ "init:libinit_module_engine" ]
+  external_deps = [
+    "cJSON:cjson",
+    "init:libinit_module_engine",
+  ]
   if (target_cpu == "arm64") {
     module_install_dir = "lib64/init/autorun"
   } else {

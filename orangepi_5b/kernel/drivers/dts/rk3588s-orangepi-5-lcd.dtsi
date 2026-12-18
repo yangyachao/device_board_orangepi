@@ -26,11 +26,11 @@
 };
 
 &mipi_dcphy0 {
-	status = "disabled";
+	status = "okay";
 };
 
 &i2c7 {
-	status = "disabled";
+	status = "okay";
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c7m0_xfer>;
 
@@ -46,19 +46,18 @@
 		touchscreen-swapped-x-y;
 		touchscreen-size-x = <1280>;
 		touchscreen-size-y = <800>;
-		status = "disabled";
+		status = "okay";
 	};
 };
 
 
 
 &dsi1 {
-	status = "okay";
+	status = "disabled";
 };
 
 &dsi1_panel {
-	status = "okay";
-	power-supply = <&vcc_3v3_lcd2_n>;
+	status = "disabled";
 	reset-gpios = <&gpio1 RK_PB3 GPIO_ACTIVE_LOW>;
 	enable-gpios = <&gpio1 RK_PA1 GPIO_ACTIVE_HIGH>;
 	pinctrl-names = "default";
@@ -70,11 +69,11 @@
 };
 
 &dsi1_in_vp3 {
-	status = "okay";
+	status = "disabled";
 };
 
 &route_dsi1 {
-	status = "okay";
+	status = "disabled";
 	connect = <&vp3_out_dsi1>;
 };
 

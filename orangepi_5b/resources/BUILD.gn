@@ -54,7 +54,7 @@ ohos_prebuilt_etc("browser_hap") {
 }
 
 ohos_prebuilt_etc("filemanager_hap") {
-  source = "hap/FileManager.hap"
+  source = "//applications/standard/hap/sceneboard/FileManager.hap"
   module_install_dir = "app/com.ohos.filemanager"
   part_name = "rockchip_products"
   subsystem_name = "applications"

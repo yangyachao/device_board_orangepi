@@ -40,7 +40,7 @@ model_list=(
 	"TB-RK3568X0   arm64 0xfe660000 rk3568-toybrick-x0-linux  Image rockchip_linux_defconfig"
 	"TB-RK3568X10  arm64 0xfe660000 rk3568-toybrick-x10-linux Image rockchip_linux_defconfig"
 	"EDGE_BOX      arm64 0xfe660000 rk3588-erk101-lp4-v10-linux Image rockchip_linux_defconfig"
-	"ORANGEPI-5B   arm64 0xfe660000 rk3588s-orangepi-5b Image rockchip_linux_defconfig"
+	"ORANGEPI-5B   arm64 0xfeb50000 rk3588s-orangepi-5b Image rockchip_linux_defconfig"
 )
 
 
@@ -63,7 +63,7 @@ function make_extlinux_conf()
 	echo "label rockchip-kernel-5.10" > ${EXTLINUX_CONF}
 	echo "	kernel /extlinux/${image}" >> ${EXTLINUX_CONF}
 	echo "	fdt /extlinux/${ORANGEPI_5B_DTB}" >> ${EXTLINUX_CONF}
-	cmdline="append earlycon=uart8250,mmio32,${uart} root=PARTUUID=614e0000-0000-4b53-8000-1d28000054a9 rw rootwait rootfstype=ext4"
+	cmdline="append earlycon=uart8250,mmio32,${uart} console=ttyFIQ0 fbcon=logo-count:1,logo-pos:center irqchip.gicv3_pseudo_nmi=0 root=PARTUUID=614e0000-0000 hardware=rk3588 default_boot_device=fe2e0000.mmc rw rootwait bootslots=0 ohos.boot.bootslots=0 ohos.required_mount.system=/dev/block/platform/fe2e0000.mmc/by-name/system@/usr@ext4@ro,barrier=1@wait,required ohos.required_mount.vendor=/dev/block/platform/fe2e0000.mmc/by-name/vendor@/vendor@ext4@ro,barrier=1@wait,required ohos.required_mount.misc=/dev/block/platform/fe2e0000.mmc/by-name/misc@none@none@none@wait,required"
 	echo "  ${cmdline}" >> ${EXTLINUX_CONF}
 }
 

@@ -45,9 +45,10 @@ find ${KERNEL_SRC_TMP_PATH} -type f -name logo.bmp | xargs rm -rf
 find ${KERNEL_SRC_TMP_PATH} -type f -name logo_kernel.bmp | xargs rm -rf
 
 cp -rf ${3}/kernel/logo* ${KERNEL_SRC_TMP_PATH}/
+cp -f ${3}/kernel/brand.ppm ${KERNEL_SRC_TMP_PATH}/drivers/video/logo/logo_linux_clut224.ppm
 cp -rf ${3}/kernel/make*.sh ${KERNEL_SRC_TMP_PATH}/
 cp -rf ${3}/kernel/remake*.sh ${KERNEL_SRC_TMP_PATH}/
-cp -rf ${3}/kernel/drivers/dts/* ${KERNEL_SRC_TMP_PATH}/arch/arm64/boot/dts/rockchip
+# [OHOS7 linux_5.10_opi] keep matched kernel DTS: cp -rf ${3}/kernel/drivers/dts/* ${KERNEL_SRC_TMP_PATH}/arch/arm64/boot/dts/rockchip
 find ${KERNEL_OBJ_TMP_PATH} -type f -name *.dtb | xargs rm -rf
 
 #config

@@ -1,18 +1,4 @@
 #!/bin/bash
-#
-# Copyright (c) 2022 AlgoIdeas <yu19881234@163.com>
-#
-# This software is licensed under the terms of the GNU General Public
-# License version 2, as published by the Free Software Foundation, and
-# may be copied, distributed, and modified under those terms.
-#
-# This program is distributed in the hope that it will be useful,
-# but WITHOUT ANY WARRANTY; without even the implied warranty of
-# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-# GNU General Public License for more details.
-#
-#
-
 set -e
 
 OHOS_SOURCE_ROOT=$1
@@ -37,7 +23,7 @@ function copy_external_compents()
     do
         dst_dir=${cp_list[$(expr $i + 1)]}/${cp_list[$i]##*/}
         mkdir -p $dst_dir
-        [ -d "${cp_list[$i]}"/ ] && cp -arf ${cp_list[$i]}/* $dst_dir/
+        [ -d "${cp_list[$i]}"/ ] && cp -arfL ${cp_list[$i]}/* $dst_dir/
     done
 }
 
@@ -52,6 +38,7 @@ function ln_hdf_repos()
 function main()
 {
     cd $KERNEL_BUILD_ROOT
+    patch -p1 < $OHOS_SOURCE_ROOT/kernel/linux/patches/linux-5.10/orangepi_5b_patch/hdf.patch
     ln_hdf_repos
     copy_external_compents
     cd -
